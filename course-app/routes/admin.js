@@ -126,7 +126,7 @@ adminRouter.get("/course/bulk", adminMiddleware, async function (req, res) {
   const courses = await courseModel.find(
     {
       creatorId: adminId,
-    }
+    } 
   );
   res.json({
     message: "course",
