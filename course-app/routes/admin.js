@@ -97,14 +97,15 @@ adminRouter.post("/course", adminMiddleware, async function (req, res) {
   });
 });
 
-adminRouter.put("/course", adminMiddleware ,async function (req, res) {
+adminRouter.put("/course", adminMiddleware, async function (req, res) {
   const adminId = req.userId;
 
   const { title, description, price, imageURL, courseId } = req.body;
 
   const course = await courseModel.updateOne(
-    { _id: courseId, 
-creatorId : adminId //jb course id aur creator id dono match honge tb update krega
+    {
+      _id: courseId,
+      creatorId: adminId, //jb course id aur creator id dono match honge tb update krega
     },
     {
       title: title,
@@ -120,7 +121,18 @@ creatorId : adminId //jb course id aur creator id dono match honge tb update kre
   });
 });
 
-adminRouter.get("/course/bulk", function (req, res) {});
+adminRouter.get("/course/bulk", adminMiddleware, async function (req, res) {
+  const adminId = req.userId;
+  const courses = await courseModel.find(
+    {
+      creatorId: adminId,
+    }
+  );
+  res.json({
+    message: "course",
+    courseId: course._id,
+  });
+});
 
 module.exports = {
   adminRouter: adminRouter,
