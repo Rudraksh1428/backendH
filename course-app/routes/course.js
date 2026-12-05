@@ -1,6 +1,6 @@
 const { Router } = require('express');
 const courseRouter = Router();
-const {purchaseModel} = require('../db')
+const {purchaseModel , courseModel} = require('../db')
 const {userMiddleware} = require('../middleware/user')
 
 courseRouter.post('/purchase',async  function (req,res)
@@ -15,9 +15,15 @@ courseRouter.post('/purchase',async  function (req,res)
   })
 })
 
-courseRouter.get('/preview', function (req,res)
+courseRouter.get('/preview', async function (req,res)
 {
-  
+  const courses = await courseModel.find({
+
+  })
+
+  res.json({
+    courses
+  })
 })
 
 module.exports = {
