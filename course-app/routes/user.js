@@ -1,6 +1,6 @@
 const { Router } = require("express");
 const userRouter = Router();
-const { userModel, purchaseModel } = require("../db");
+const { userModel, purchaseModel, courseModel } = require("../db");
 const { z } = require("zod");
 const jwt = require('jsonwebtoken')
 const bcrypt = require("bcrypt");
@@ -84,8 +84,13 @@ userRouter.get("/purchases",userMiddleware , async function (req, res) {
   const purchases = await purchaseModel.find({
     userId
   })
+
+  const courseData = await courseModel.find(({
+    _id : {$in : purchases.map( x => x.couseId)}
+  }))
+
   res.json({
-    purchases
+    purchases , courseData
   })
 });
 
