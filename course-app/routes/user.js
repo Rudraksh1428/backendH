@@ -1,11 +1,12 @@
 const { Router } = require("express");
 const userRouter = Router();
-const { userModel } = require("../db");
+const { userModel, purchaseModel } = require("../db");
 const { z } = require("zod");
 const jwt = require('jsonwebtoken')
 const bcrypt = require("bcrypt");
 
-const {JWT_USER_PASSWORD}=require("../config")
+const {JWT_USER_PASSWORD}=require("../config");
+const { userMiddleware } = require("../middleware/user");
 const signupSchema = z.object({
   email: z.string().email(),
   password: z.string().min(6),
@@ -78,7 +79,15 @@ userRouter.post("/signin", async function (req, res) {
   }
 });
 
-userRouter.get("/purchases", function (req, res) {});
+userRouter.get("/purchases",userMiddleware , async function (req, res) {
+  const userId = req.userId ;
+  const purchases = await purchaseModel.find({
+    userId
+  })
+  res.json({
+    purchases
+  })
+});
 
 module.exports = {
   userRouter: userRouter,
