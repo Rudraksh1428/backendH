@@ -84,20 +84,41 @@ adminRouter.post("/course", adminMiddleware, async function (req, res) {
 
   const { title, description, price, imageURL } = req.body;
 
-const course =  await courseModel.create({
+  const course = await courseModel.create({
     title: title,
     description: description,
     price: price,
     imageURL: imageURL,
     creatorId: adminId,
   });
-  res.json ({
-    message : "course created",
-    courseId : course._id
-  })
+  res.json({
+    message: "course created",
+    courseId: course._id,
+  });
 });
 
-adminRouter.put("/course", function (req, res) {});
+adminRouter.put("/course", adminMiddleware ,async function (req, res) {
+  const adminId = req.userId;
+
+  const { title, description, price, imageURL, courseId } = req.body;
+
+  const course = await courseModel.updateOne(
+    { _id: courseId, 
+creatorId : adminId //jb course id aur creator id dono match honge tb update krega
+    },
+    {
+      title: title,
+      description: description,
+      price: price,
+      imageURL: imageURL,
+      creatorId: adminId,
+    },
+  );
+  res.json({
+    message: "course updated",
+    courseId: course._id,
+  });
+});
 
 adminRouter.get("/course/bulk", function (req, res) {});
 
