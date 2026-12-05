@@ -82,7 +82,7 @@ adminRouter.post("/signin", async function (req, res) {
 adminRouter.post("/course", adminMiddleware, async function (req, res) {
   const adminId = req.userId;
 
-  const { title, description, price, imageURL, creatorId } = req.body;
+  const { title, description, price, imageURL } = req.body;
 
 const course =  await courseModel.create({
     title: title,
