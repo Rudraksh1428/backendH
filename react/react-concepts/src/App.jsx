@@ -1,59 +1,152 @@
-import React from 'react';
-import {
-  RecoilRoot,
-  atom,
-  useRecoilValue,
-  useSetRecoilState,
-} from 'recoil';
+// import React, { useState } from 'react';
 
-const countAtom = atom({
-  key: 'countAtom',
-  default: 0,
-});
+// const App = () => {
+//   return (
+//     <div>
+//       <Counter />
+//     </div>
+//   );
+// };
+
+// function Counter() {
+//   const [count, setCount] = useState(0);
+
+//   return (
+//     <div>
+//       <p>Count: {count}</p>
+//       <CurrentCount  count={count} />
+//       <Dec onDecrease={() => setCount(count - 1)} />
+//       <Inc onIncrease={() => setCount(count + 1)} />
+//     </div>
+//   );
+// }
+
+// function CurrentCount({count})
+// {
+//   return <div>
+//     {count}
+//   </div>
+// }
+
+// function Dec({ onDecrease }) {
+//   return (
+//     <div>
+//       <button onClick={onDecrease}>Decrease</button>
+//     </div>
+//   );
+// }
+
+// function Inc({ onIncrease }) {
+//   return (
+//     <div>
+//       <button onClick={onIncrease}>Increase</button>
+//     </div>
+//   );
+// }
+
+// export default App;
+
+
+// import React from 'react';    
+// import {
+//   RecoilRoot,
+//   atom,
+//   useRecoilValue,
+//   useSetRecoilState,
+// } from 'recoil';
+
+// const countAtom = atom({
+//   key: 'countAtom',
+//   default: 0,
+// });
+
+// const App = () => {
+//   return (
+//     <RecoilRoot>
+//       <div>
+//         <Counter />
+//       </div>
+//     </RecoilRoot>
+//   );
+// };
+
+// function Counter() {
+//   return (
+//     <div>
+//       <CountDisplay />
+//       <Dec />
+//       <Inc />
+//     </div>
+//   );
+// }
+
+// function CountDisplay() {
+//   const count = useRecoilValue(countAtom);
+//   return <p>Count: {count}</p>;
+// }
+
+// function Dec() {
+//   const setCount = useSetRecoilState(countAtom);
+
+//   return (
+//     <div>
+//       <button onClick={() => setCount((c) => c - 1)}>Decrease</button>
+//     </div>
+//   );
+// }
+
+// function Inc() {
+//   const setCount = useSetRecoilState(countAtom);
+
+//   return (
+//     <div>
+//       <button onClick={() => setCount((c) => c + 1)}>Increase</button>
+//     </div>
+//   );
+// }
+
+// export default App;
+
+import React, { useState, memo } from 'react';
 
 const App = () => {
   return (
-    <RecoilRoot>
-      <div>
-        <Counter />
-      </div>
-    </RecoilRoot>
+    <div>
+      <Counter />
+    </div>
   );
 };
 
 function Counter() {
+  const [count, setCount] = useState(0);
+
   return (
     <div>
-      <CountDisplay />
-      <Dec />
-      <Inc />
+      <CountDisplay count={count} />
+      <Dec setCount={setCount} />
+      <Inc setCount={setCount} />
     </div>
   );
 }
 
-function CountDisplay() {
-  const count = useRecoilValue(countAtom);
+function CountDisplay({ count }) {
   return <p>Count: {count}</p>;
 }
 
-function Dec() {
-  const setCount = useSetRecoilState(countAtom);
-
+const Dec = memo(function Dec({ setCount }) {
   return (
     <div>
       <button onClick={() => setCount((c) => c - 1)}>Decrease</button>
     </div>
   );
-}
+});
 
-function Inc() {
-  const setCount = useSetRecoilState(countAtom);
-
+const Inc = memo(function Inc({ setCount }) {
   return (
     <div>
       <button onClick={() => setCount((c) => c + 1)}>Increase</button>
     </div>
   );
-}
+});
 
 export default App;
