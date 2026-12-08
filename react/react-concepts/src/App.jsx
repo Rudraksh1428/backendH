@@ -107,46 +107,121 @@
 
 // export default App;
 
-import React, { useState, memo } from 'react';
+// import React, { useState, memo } from 'react';
+
+// const App = () => {
+//   return (
+//     <div>
+//       <Counter />
+//     </div>
+//   );
+// };
+
+// function Counter() {
+//   const [count, setCount] = useState(0);
+
+//   return (
+//     <div>
+//       <CountDisplay count={count} />
+//       <Dec setCount={setCount} />
+//       <Inc setCount={setCount} />
+//     </div>
+//   );
+// }
+
+// function CountDisplay({ count }) {
+//   return <p>Count: {count}</p>;
+// }
+
+// const Dec = memo(function Dec({ setCount }) {
+//   return (
+//     <div>
+//       <button onClick={() => setCount((c) => c - 1)}>Decrease</button>
+//     </div>
+//   );
+// });
+
+// const Inc = memo(function Inc({ setCount }) {
+//   return (
+//     <div>
+//       <button onClick={() => setCount((c) => c + 1)}>Increase</button>
+//     </div>
+//   );
+// });
+
+// export default App;
+
+import React from 'react';
+import {
+  RecoilRoot,
+  atom,
+  selector,
+  useRecoilValue,
+  useSetRecoilState,
+} from 'recoil';
+
+const countAtom = atom({
+  key: 'countAtom',
+  default: 0,
+});
+
+const isEvenSelector = selector({
+  key: 'isEvenSelector',
+  get: ({ get }) => {
+    const count = get(countAtom);
+    return count % 2 === 0;
+  },
+});
 
 const App = () => {
   return (
-    <div>
-      <Counter />
-    </div>
+    <RecoilRoot>
+      <div>
+        <Counter />
+      </div>
+    </RecoilRoot>
   );
 };
 
 function Counter() {
-  const [count, setCount] = useState(0);
-
   return (
     <div>
-      <CountDisplay count={count} />
-      <Dec setCount={setCount} />
-      <Inc setCount={setCount} />
+      <CountDisplay />
+      <EvenOddDisplay />
+      <Dec />
+      <Inc />
     </div>
   );
 }
 
-function CountDisplay({ count }) {
+function CountDisplay() {
+  const count = useRecoilValue(countAtom);
   return <p>Count: {count}</p>;
 }
 
-const Dec = memo(function Dec({ setCount }) {
+function EvenOddDisplay() {
+  const isEven = useRecoilValue(isEvenSelector);
+  return <p>{isEven ? 'It is even' : 'It is odd'}</p>;
+}
+
+function Dec() {
+  const setCount = useSetRecoilState(countAtom);
+
   return (
     <div>
       <button onClick={() => setCount((c) => c - 1)}>Decrease</button>
     </div>
   );
-});
+}
 
-const Inc = memo(function Inc({ setCount }) {
+function Inc() {
+  const setCount = useSetRecoilState(countAtom);
+
   return (
     <div>
       <button onClick={() => setCount((c) => c + 1)}>Increase</button>
     </div>
   );
-});
+}
 
 export default App;
