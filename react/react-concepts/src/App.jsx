@@ -241,7 +241,9 @@ const App = () => {
 
 function MainApp() {
   const networkNotificationCount = useRecoilValue(networkAtom);
-
+const jobsCount = useRecoilValue(jobsAtom);
+  const notificationCount = useRecoilValue(notificationAtom);
+  const messagingCount = useRecoilValue(messagingAtom);
   return (
     <div>
       <button>Home</button>
@@ -249,8 +251,9 @@ function MainApp() {
         My network (
         {networkNotificationCount >= 100 ? "99+" : networkNotificationCount})
       </button>
-      <button>Messaging</button>
-      <button>Notification</button>
+      <button>Jobs ({jobsCount})</button>
+      <button>Messaging ({messagingCount})</button>
+      <button>Notification ({notificationCount})</button>
       <button>Me</button>
     </div>
   );
