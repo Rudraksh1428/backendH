@@ -285,13 +285,70 @@
 // export default App;
 
 
-import React from "react";
+// import React from "react";
+// import {
+//   networkAtom,
+//   jobsAtom,
+//   notificationAtom,
+//   messagingAtom,
+//   totalNotificationSelector,
+// } from "./atoms";
+// import { RecoilRoot, useRecoilValue, useSetRecoilState } from "recoil";
+
+// const App = () => {
+//   return (
+//     <RecoilRoot>
+//       <MainApp />
+//     </RecoilRoot>
+//   );
+// };
+
+// function MainApp() {
+//   const networkNotificationCount = useRecoilValue(networkAtom);
+//   const jobsCount = useRecoilValue(jobsAtom);
+//   const notificationCount = useRecoilValue(notificationAtom);
+//   const messagingCount = useRecoilValue(messagingAtom);
+
+//   return (
+//     <div>
+//       <button>Home</button>
+//       <button>
+//         My network (
+//         {networkNotificationCount >= 100 ? "99+" : networkNotificationCount})
+//       </button>
+//       <button>Jobs ({jobsCount})</button>
+//       <button>Messaging ({messagingCount})</button>
+//       <button>Notification ({notificationCount})</button>
+//       <MeButton />
+//     </div>
+//   );
+// }
+
+// function MeButton() {
+// Subscribes to the derived selector value
+//   const totalNotificationCount = useRecoilValue(totalNotificationSelector);
+// Gets only the setter for messagingAtom
+//   const setMessagingCount = useSetRecoilState(messagingAtom);
+
+//   return (
+//     <button
+//       onClick={() => {
+//         setMessagingCount((c) => c + 1);
+//       }}
+//     >
+//       Me ({totalNotificationCount})
+//     </button>
+//   );
+// }
+
+// export default App;
+
+import React, { useMemo } from "react";
 import {
   networkAtom,
   jobsAtom,
   notificationAtom,
   messagingAtom,
-  totalNotificationSelector,
 } from "./atoms";
 import { RecoilRoot, useRecoilValue, useSetRecoilState } from "recoil";
 
@@ -309,6 +366,16 @@ function MainApp() {
   const notificationCount = useRecoilValue(notificationAtom);
   const messagingCount = useRecoilValue(messagingAtom);
 
+  // Memoizes the sum so it only recomputes when one of the four counts changes
+  const totalNotificationCount = useMemo(() => {
+    return (
+      networkNotificationCount +
+      jobsCount +
+      notificationCount +
+      messagingCount
+    );
+  }, [networkNotificationCount, jobsCount, notificationCount, messagingCount]);
+
   return (
     <div>
       <button>Home</button>
@@ -319,15 +386,12 @@ function MainApp() {
       <button>Jobs ({jobsCount})</button>
       <button>Messaging ({messagingCount})</button>
       <button>Notification ({notificationCount})</button>
-      <MeButton />
+      <MeButton totalNotificationCount={totalNotificationCount} />
     </div>
   );
 }
 
-function MeButton() {
-  // Subscribes to the derived selector value
-  const totalNotificationCount = useRecoilValue(totalNotificationSelector);
-  // Gets only the setter for messagingAtom
+function MeButton({ totalNotificationCount }) {
   const setMessagingCount = useSetRecoilState(messagingAtom);
 
   return (
