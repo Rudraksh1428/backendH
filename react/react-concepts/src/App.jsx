@@ -228,8 +228,13 @@
 //----------------------------------------------
 
 import React from "react";
-import { networkAtom } from "./atoms";
-import { RecoilRoot, useRecoilValue } from "recoil";
+import {
+  networkAtom,
+  jobsAtom,
+  notificationAtom,
+  messagingAtom,
+} from "./atoms";
+import { RecoilRoot, useRecoilValue, useRecoilState } from "recoil";
 
 const App = () => {
   return (
@@ -241,9 +246,9 @@ const App = () => {
 
 function MainApp() {
   const networkNotificationCount = useRecoilValue(networkAtom);
-const jobsCount = useRecoilValue(jobsAtom);
+  const jobsCount = useRecoilValue(jobsAtom);
   const notificationCount = useRecoilValue(notificationAtom);
-  const messagingCount = useRecoilValue(messagingAtom);
+  const [messagingCount, setMessaginCount] = useRecoilState(messagingAtom);
   return (
     <div>
       <button>Home</button>
@@ -254,7 +259,13 @@ const jobsCount = useRecoilValue(jobsAtom);
       <button>Jobs ({jobsCount})</button>
       <button>Messaging ({messagingCount})</button>
       <button>Notification ({notificationCount})</button>
-      <button>Me</button>
+      <button
+        onClick={() => {
+          setMessaginCount(messagingCount + 1);
+        }}
+      >
+        Me
+      </button>
     </div>
   );
 }
