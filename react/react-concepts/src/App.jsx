@@ -227,6 +227,8 @@
 
 //----------------------------------------------
 
+//Use useSetRecoilState when a component only needs to update an atom's value without subscribing to its reads (so it doesn't re-render when that atom changes).
+
 import React from "react";
 import {
   networkAtom,
@@ -234,7 +236,7 @@ import {
   notificationAtom,
   messagingAtom,
 } from "./atoms";
-import { RecoilRoot, useRecoilValue, useRecoilState } from "recoil";
+import { RecoilRoot, useRecoilValue, useSetRecoilState } from "recoil";
 
 const App = () => {
   return (
@@ -248,7 +250,8 @@ function MainApp() {
   const networkNotificationCount = useRecoilValue(networkAtom);
   const jobsCount = useRecoilValue(jobsAtom);
   const notificationCount = useRecoilValue(notificationAtom);
-  const [messagingCount, setMessaginCount] = useRecoilState(messagingAtom);
+  const messagingCount = useRecoilValue(messagingAtom);
+
   return (
     <div>
       <button>Home</button>
@@ -259,14 +262,23 @@ function MainApp() {
       <button>Jobs ({jobsCount})</button>
       <button>Messaging ({messagingCount})</button>
       <button>Notification ({notificationCount})</button>
-      <button
-        onClick={() => {
-          setMessaginCount(messagingCount + 1);
-        }}
-      >
-        Me
-      </button>
+      <ButtonUpdater />
     </div>
+  );
+}
+
+function ButtonUpdater() {
+  // Only gets the setter function — does NOT subscribe to messagingAtom changes
+  const setMessagingCount = useSetRecoilState(messagingAtom);
+
+  return (
+    <button
+      onClick={() => {
+        setMessagingCount((c) => c + 1);
+      }}
+    >
+      Me
+    </button>
   );
 }
 
