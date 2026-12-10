@@ -229,12 +229,69 @@
 
 //Use useSetRecoilState when a component only needs to update an atom's value without subscribing to its reads (so it doesn't re-render when that atom changes).
 
+// import React from "react";
+// import {
+//   networkAtom,
+//   jobsAtom,
+//   notificationAtom,
+//   messagingAtom,
+// } from "./atoms";
+// import { RecoilRoot, useRecoilValue, useSetRecoilState } from "recoil";
+
+// const App = () => {
+//   return (
+//     <RecoilRoot>
+//       <MainApp />
+//     </RecoilRoot>
+//   );
+// };
+
+// function MainApp() {
+//   const networkNotificationCount = useRecoilValue(networkAtom);
+//   const jobsCount = useRecoilValue(jobsAtom);
+//   const notificationCount = useRecoilValue(notificationAtom);
+//   const messagingCount = useRecoilValue(messagingAtom);
+
+//   return (
+//     <div>
+//       <button>Home</button>
+//       <button>
+//         My network (
+//         {networkNotificationCount >= 100 ? "99+" : networkNotificationCount})
+//       </button>
+//       <button>Jobs ({jobsCount})</button>
+//       <button>Messaging ({messagingCount})</button>
+//       <button>Notification ({notificationCount})</button>
+//       <ButtonUpdater />
+//     </div>
+//   );
+// }
+
+// function ButtonUpdater() {
+//    Only gets the setter function — does NOT subscribe to messagingAtom changes
+//   const setMessagingCount = useSetRecoilState(messagingAtom);
+
+//   return (
+//     <button
+//       onClick={() => {
+//         setMessagingCount((c) => c + 1);
+//       }}
+//     >
+//       Me
+//     </button>
+//   );
+// }
+
+// export default App;
+
+
 import React from "react";
 import {
   networkAtom,
   jobsAtom,
   notificationAtom,
   messagingAtom,
+  totalNotificationSelector,
 } from "./atoms";
 import { RecoilRoot, useRecoilValue, useSetRecoilState } from "recoil";
 
@@ -262,13 +319,15 @@ function MainApp() {
       <button>Jobs ({jobsCount})</button>
       <button>Messaging ({messagingCount})</button>
       <button>Notification ({notificationCount})</button>
-      <ButtonUpdater />
+      <MeButton />
     </div>
   );
 }
 
-function ButtonUpdater() {
-  // Only gets the setter function — does NOT subscribe to messagingAtom changes
+function MeButton() {
+  // Subscribes to the derived selector value
+  const totalNotificationCount = useRecoilValue(totalNotificationSelector);
+  // Gets only the setter for messagingAtom
   const setMessagingCount = useSetRecoilState(messagingAtom);
 
   return (
@@ -277,7 +336,7 @@ function ButtonUpdater() {
         setMessagingCount((c) => c + 1);
       }}
     >
-      Me
+      Me ({totalNotificationCount})
     </button>
   );
 }
