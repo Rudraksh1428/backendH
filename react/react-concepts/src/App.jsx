@@ -46,8 +46,7 @@
 
 // export default App;
 
-
-// import React from 'react';    
+// import React from 'react';
 // import {
 //   RecoilRoot,
 //   atom,
@@ -226,22 +225,35 @@
 
 // export default App;
 
-
 //----------------------------------------------
 
-
-import React from 'react'
+import React from "react";
+import { networkAtom } from "./atoms";
+import { RecoilRoot, useRecoilValue } from "recoil";
 
 const App = () => {
   return (
+    <RecoilRoot>
+      <MainApp />
+    </RecoilRoot>
+  );
+};
+
+function MainApp() {
+  const networkNotificationCount = useRecoilValue(networkAtom);
+
+  return (
     <div>
       <button>Home</button>
-      <button>My network</button>
-      <button>jobs</button>
+      <button>
+        My network (
+        {networkNotificationCount >= 100 ? "99+" : networkNotificationCount})
+      </button>
+      <button>Messaging</button>
       <button>Notification</button>
       <button>Me</button>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

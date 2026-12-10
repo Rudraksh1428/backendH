@@ -1,21 +1,21 @@
-import {atom} from 'recoil'
+import { atom } from "recoil";
 
 export const networkAtom = atom({
-key : "networkAtom",
-default : 104
-})
+  key: "networkAtom",
+  default: 104,
+});
 
 export const jobsAtom = atom({
-key : "jobsAtom",
-default : 0
-})
+  key: "jobsAtom",
+  default: 0,
+});
 
 export const notificationAtom = atom({
-key : "notificationAtom",
-default : 12
-})
+  key: "notificationAtom",
+  default: 12,
+});
 
 export const messagingAtom = atom({
-key : "messaging Atom",
-default : 0
-})
+  key: "messaging Atom",
+  default: 0,
+});
